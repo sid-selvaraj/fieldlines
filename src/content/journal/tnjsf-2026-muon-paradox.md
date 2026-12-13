@@ -48,13 +48,6 @@ contraction aren't two separate effects. They're the same
 underlying relativistic phenomenon, seen from different
 frames. The muon is living proof that time is not absolute.
 
-> *[Siddharth — what feedback did the judges give you?
-> The main feedback the judges gave me was the layout of my posters. For a little bit of context, TNJSF Topic Presenters are allowed two posters. To make sure everything was fir with margins, I had to rearrange the main blocks of diagrams, even if they did not match the theme of the rest of that specific poster. Unfortunately, this meant when I was presenting, the flow of my explanation often caused me to quickly shift attention to the other poster, before returning to a different spot on the original poster. This affected the judges' experience, and also made it seem cluttered from the outside, no matter how organized or well-projected my presentation was. ]*
-
-> *[What surprised you most about today — the competition,
-> the other projects, the judges, or something else entirely?
-> What surprised me the most about TNJSF was the variety and depth of topics at the fair. I expected to see the usual, vague topics within common fields. Instead, I saw concepts and experimental data that I have never seen or even heard of before, like quantum chess, and physical prototypes for better human ulcer detetcion, supported by real biochemistry. However, I think what I was most impressed by was the fact that so many people included ideas error detection/ calculated the probaility of error and statistical mistakes for their project. This is very useful,as in the real world not every experiment will go as planned and knowing the room for error can not only improve them for the future but provide you with valuable information about that specific idea.]*
-
 I presented among 20 posters in the Physics section at
 TNJSF,  which is one of the most prestigious regional ISEF-affiliated fairs
 in the country. Receiving a Freshman  Certificate on my first attempt at a state-level
