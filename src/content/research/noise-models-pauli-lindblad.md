@@ -41,7 +41,7 @@ Here \\(p\\) is set by the order of the Trotter formula, and \\(k = 1\\) for sto
 $$N_{\text{opt}} = \left(\frac{p\,a}{k\,b}\right)^{1/(p+k)}$$
 </div>
 
-Coherent noise (\\(k = 2\\)) tends to push \\(N_{\text{opt}}\\) lower, because the hardware error climbs faster. Twirling converts coherent noise into stochastic noise, so it should move the optimum. This is one way to explain why mitigation raised the optimal depth in my [circuit depth project](/research/trotter-circuit-depth).
+Coherent noise (\\(k = 2\\)) tends to push \\(N_{\text{opt}}\\) lower, because the hardware error climbs faster. Twirling converts coherent noise into stochastic noise, so it should move the optimum. I'm testing whether error mitigation changes the optimal depth in my [circuit depth project](/research/trotter-circuit-depth).
 
 ## The Pauli-Lindblad model
 

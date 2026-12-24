@@ -28,3 +28,11 @@ pnpm-debug.log*
 .dev.vars*
 !.dev.vars.example
 !.env.example
+
+# local Claude Code settings
+.claude/settings.local.json
+
+# private notes
+.obsidian/
+notes/
+*.private.md

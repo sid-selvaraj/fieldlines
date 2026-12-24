@@ -35,7 +35,9 @@ My project asks where that optimum is and how reliably we can find it. I simulat
 
 ## Does error mitigation change the answer?
 
-I then test two error-mitigation techniques, Pauli twirling and zero-noise extrapolation, to see whether they change the answer. In noisy simulations so far, mitigation roughly halves the error, but it also shifts the optimal depth upward, from about 3.3 steps without mitigation to about 4.6 with both techniques combined, and it makes that optimum less stable from run to run. Spending the same budget on extra measurements instead doesn't help, because the remaining error is systematic rather than random.
+I then test two error-mitigation techniques, Pauli twirling and zero-noise extrapolation, to see whether they change the answer.
+
+Results are coming after the paper is submitted.
 
 ## What's next
 
