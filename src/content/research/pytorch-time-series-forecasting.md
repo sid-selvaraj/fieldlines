@@ -2,6 +2,7 @@
 title: "PyTorch Time-Series Forecasting: Concepts and Implementation"
 date: 2026-07-23
 status: "Published"
+category: "Study notes"
 abstract: "Technical reference for LSTM-based stock price prediction. Covers data normalization, tensor shapes, training loops, and PyTorch mechanics for recurrent neural networks."
 tags: [PyTorch, LSTM, time series, machine learning, neural networks]
 ---
@@ -138,3 +139,31 @@ For small datasets, manual batching in a loop is simpler than custom DataLoaders
 The LSTM model takes sequences of normalized stock prices and predicts the next day's price. The 80/20 train-test split ensures the model is evaluated on genuinely unseen future data. After training minimizes MSE loss, the model's predictions are inverse-transformed to recover dollar values, then compared against actual test prices using RMSE.
 
 This framework generalizes to any univariate time-series forecasting problem: weather, demand, sensor data, etc.
+
+## My implementation
+
+This is how my [stock price model](/simulations/stock-price) uses the concepts above. It frames forecasting as supervised learning with a sliding window.
+
+**Data**
+
+- Daily closing prices for AAPL since January 2020, downloaded with `yfinance`.
+- Prices normalized with `StandardScaler` to zero mean and unit variance, which keeps the gradients in the recurrent layers stable.
+- Each sample is a 30-day window: the first 29 days are the input and the 30th is the target. The windows form a tensor of shape `(batch, 29, 1)`.
+- A chronological 80/20 train-test split, so the model is never trained on data from after the test period.
+
+**Model**
+
+- Two stacked LSTM layers with 32 hidden units, taking one feature (the price) per time step.
+- Hidden and cell states reset to zero on every forward pass.
+- A linear layer maps the final hidden state to one predicted price.
+
+**Training**
+
+- Adam with a learning rate of 0.02, minimizing mean squared error over 200 epochs on the full training set.
+
+**Evaluation**
+
+- `model.eval()`, then the predictions are moved to the CPU and passed through `scaler.inverse_transform()` to get dollar values back.
+- RMSE on both the training and test sets, plus a plot of actual vs. predicted prices and the absolute error over time.
+
+The full script is available as [stock_price_prediction.py](/simulations/stock_price_prediction.py).

@@ -2,6 +2,7 @@
 title: "Beyond Equilibrium: Black Hole Thermodynamics for Evolving Spacetimes"
 date: 2026-07-21
 status: "Published"
+category: "Paper notes"
 abstract: "Notes synthesizing recent developments in dynamical black hole thermodynamics. Classical formulations using event horizons fail for rapidly evolving black holes. Quasi-local horizons and the generalized first law provide a framework for understanding entropy production in realistic scenarios."
 tags: [black holes, thermodynamics, dynamical horizons, quantum information]
 ---

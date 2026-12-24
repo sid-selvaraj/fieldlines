@@ -2,6 +2,7 @@
 title: "QUANTA: Can Counting Ionization Clusters Beat Measuring Total Charge?"
 date: 2026-12-13
 status: "In Progress"
+category: "Project"
 abstract: "Our team's proposal for CERN's Beamline for Schools 2027. Counting the clusters a particle leaves in gas should identify it more precisely than summing the charge, but only if the detector can tell the clusters apart. We simulated how that ability fades with drift distance and designed a beam test to measure it."
 tags: [particle identification, cluster counting, GridPix, Garfield++, CERN BL4S]
 ---

@@ -7,6 +7,7 @@ const research = defineCollection({
     title: z.string(),
     date: z.date(),
     status: z.enum(['Draft', 'In Progress', 'Published']),
+    category: z.enum(['Project', 'Paper notes', 'Study notes']).default('Study notes'),
     abstract: z.string(),
     tags: z.array(z.string()),
   }),

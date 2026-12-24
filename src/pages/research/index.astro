@@ -5,29 +5,56 @@ import { getCollection } from 'astro:content';
 
 const posts = await getCollection('research');
 posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const sections = [
+  {
+    category: 'Project',
+    label: 'Projects',
+    blurb: 'Original work: proposals, simulations and experiments.',
+  },
+  {
+    category: 'Paper notes',
+    label: 'Paper notes',
+    blurb: 'Summaries of papers I read for my projects.',
+  },
+  {
+    category: 'Study notes',
+    label: 'Study notes',
+    blurb: 'Notes from textbooks, courses and lecture series.',
+  },
+] as const;
 ---
 
 <Base title="Research">
   <div class="page-header">
     <h1>Research</h1>
     <p>
-      Working notes, surveys, and investigations into particle physics and related
-      mathematics.
+      My projects, plus the papers and courses behind them. Projects come first, then the
+      reading notes that support them.
     </p>
   </div>
 
-  <h2 class="section-label">All Research</h2>
-  <div class="list">
-    {posts.map(post => (
-      <ResearchCard
-        title={post.data.title}
-        date={post.data.date}
-        abstract={post.data.abstract}
-        tags={post.data.tags}
-        slug={post.id}
-      />
-    ))}
-  </div>
+  {sections.map(section => {
+    const items = posts.filter(post => post.data.category === section.category);
+    return items.length > 0 && (
+      <section class="group">
+        <h2 class="section-label">{section.label}</h2>
+        <p class="blurb">{section.blurb}</p>
+        <div class="list">
+          {items.map(post => (
+            <ResearchCard
+              title={post.data.title}
+              date={post.data.date}
+              abstract={post.data.abstract}
+              tags={post.data.tags}
+              slug={post.id}
+              category={post.data.category}
+            />
+          ))}
+        </div>
+      </section>
+    );
+  })}
 </Base>
 
 <style>
@@ -47,5 +74,14 @@ posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
     color: var(--text-secondary);
     max-width: 520px;
     line-height: 1.6;
+  }
+
+  .group {
+    margin-bottom: 40px;
+  }
+
+  .blurb {
+    font-size: 13px;
+    margin: -4px 0 16px;
   }
 </style>

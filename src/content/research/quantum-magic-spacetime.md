@@ -2,6 +2,7 @@
 title: "Probing Non-Stabilizerness and Spacetime"
 date: 2026-07-19
 status: "Published"
+category: "Paper notes"
 abstract: "Notes on arXiv:2304.01175 examining the connection between quantum 'magic' (non-stabilizerness) and entanglement spectrum dynamics. How measuring the flatness of entanglement spectra under Clifford evolution reveals the presence of non-Clifford resources."
 tags: [quantum information, magic, stabilizer states, entanglement spectrum]
 ---

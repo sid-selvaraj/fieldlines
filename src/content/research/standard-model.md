@@ -2,6 +2,7 @@
 title: "A student's guide to the Standard Model: what it explains, and what it doesn't"
 date: 2026-02-01
 status: "Draft"
+category: "Study notes"
 abstract: "My attempt to map the full particle zoo and understand where the cracks in our best theory actually are. Motivated by Feynman's QED and several arXiv survey papers."
 tags: [Standard Model, particle physics]
 ---

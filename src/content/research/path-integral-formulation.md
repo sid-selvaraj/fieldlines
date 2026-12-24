@@ -2,6 +2,7 @@
 title: "Research Journal: Notes on the Path Integral"
 date: 2026-07-17
 status: "In Progress"
+category: "Study notes"
 abstract: "Working through Feynman's path integral formulation and grappling with why classical mechanics emerges as a limiting case of quantum mechanics. Applications to black hole dynamics."
 tags: [path integral, quantum mechanics, action principle, Feynman]
 ---
