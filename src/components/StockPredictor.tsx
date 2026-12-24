@@ -315,7 +315,7 @@ export default function StockPredictor() {
         </p>
       </div>
 
-      <style jsx>{`
+      <style>{`
         .stock-predictor {
           width: 100%;
           max-width: 1000px;
@@ -411,7 +411,7 @@ export default function StockPredictor() {
         .current-ticker {
           margin-bottom: 16px;
           font-size: 13px;
-          color: #666666;
+          color: #4a4a4a;
         }
 
         .ticker-badge {
@@ -474,7 +474,7 @@ export default function StockPredictor() {
         .metric-label {
           display: block;
           font-size: 12px;
-          color: #aaaaaa;
+          color: #6b6b6b;
           text-transform: uppercase;
           letter-spacing: 0.05em;
           margin-bottom: 8px;
@@ -491,7 +491,7 @@ export default function StockPredictor() {
         .metric-info {
           display: block;
           font-size: 12px;
-          color: #666666;
+          color: #4a4a4a;
           line-height: 1.4;
         }
 
@@ -512,7 +512,7 @@ export default function StockPredictor() {
 
         .info-box p {
           font-size: 13px;
-          color: #666666;
+          color: #4a4a4a;
           line-height: 1.6;
           margin-bottom: 10px;
         }

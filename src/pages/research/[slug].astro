@@ -7,7 +7,8 @@ const posts = await getCollection('research');
 const post = posts.find(p => p.id === slug);
 
 if (!post) {
-  return Astro.redirect('/research');
+  const moved = (await getCollection('paperNotes')).find(p => p.id === slug);
+  return Astro.redirect(moved ? `/paper-notes/${slug}` : '/research', moved ? 301 : 302);
 }
 
 const { Content } = await render(post);

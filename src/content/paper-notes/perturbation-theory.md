@@ -7,7 +7,7 @@ abstract: "Notes from MIT OpenCourseWare on perturbation theory: solving a hard 
 tags: [perturbation theory, quantum mechanics, MIT OCW, Hamiltonian]
 ---
 
-Source: MIT OpenCourseWare lectures on perturbation theory.
+Source: MIT OpenCourseWare, 8.06 Quantum Physics III (Spring 2018), [Chapter 1: Non-degenerate and Degenerate Perturbation theory](https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/a0889c5ca8a479c3e56c544d646fb770_MIT8_06S18ch1.pdf).
 
 ## The idea
 

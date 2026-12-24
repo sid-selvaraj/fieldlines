@@ -36,7 +36,7 @@ No platform is close to full error correction. The paper estimates that the real
 ## Hardware challenges
 
 - **Noise and decoherence:** crosstalk and imperfect gates.
-- **Error mitigation:** readout correction, zero-noise extrapolation and optimized compilation. The paper highlights the [26-qubit Ising quench](/research/scalable-error-mitigation) as an example.
+- **Error mitigation:** readout correction, zero-noise extrapolation and optimized compilation. The paper highlights the [26-qubit Ising quench](/paper-notes/scalable-error-mitigation) as an example.
 - **Hardware-aware design:** building algorithms around a device's native gates and connectivity instead of treating it as a black box.
 
 ## The central argument

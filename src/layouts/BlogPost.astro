@@ -6,11 +6,13 @@ interface Props {
   date: Date;
   readTime: number;
   tags: string[];
+  type?: 'essay' | 'talk';
 }
 
-const { title, date, readTime, tags } = Astro.props;
+const { title, date, readTime, tags, type = 'essay' } = Astro.props;
 
 const formattedDate = date.toLocaleDateString('en-US', {
+    timeZone: 'UTC',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -20,6 +22,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
 <Base title={title}>
   <article>
     <header class="post-header">
+      {type === 'talk' && <div class="type-label">Talk</div>}
       <div class="meta">
         <time datetime={date.toISOString()}>{formattedDate}</time>
         <span class="dot">·</span>
@@ -56,6 +59,15 @@ const formattedDate = date.toLocaleDateString('en-US', {
   article {
     padding-top: 40px;
     padding-bottom: 48px;
+  }
+
+  .type-label {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-weight: 500;
+    margin-bottom: 8px;
   }
 
   .post-header {

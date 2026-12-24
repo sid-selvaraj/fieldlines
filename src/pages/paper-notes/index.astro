@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('paperNotes');
+posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Base title="Paper notes">
+  <div class="page-header">
+    <h1>Paper notes</h1>
+    <p>
+      Notes on other people's papers, courses and background reading. Each one names and links its
+      source at the top. My own projects are under Research.
+    </p>
+  </div>
+
+  <h2 class="section-label">All paper notes</h2>
+  <div class="list">
+    {posts.map(post => (
+      <ResearchCard
+        title={post.data.title}
+        date={post.data.date}
+        abstract={post.data.abstract}
+        tags={post.data.tags}
+        slug={post.id}
+        category="Paper notes"
+        section="paper-notes"
+      />
+    ))}
+  </div>
+</Base>
+
+<style>
+  .page-header {
+    padding-top: 40px;
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+    padding-bottom: 48px;
+  }
+
+  .list :global(article) {
+    margin-bottom: 0;
+  }
+</style>

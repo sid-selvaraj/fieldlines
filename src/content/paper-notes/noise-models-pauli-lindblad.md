@@ -7,6 +7,8 @@ abstract: "Why coherent errors build up faster than random ones, how that change
 tags: [noise, Pauli twirling, Pauli-Lindblad, error mitigation, Trotterization]
 ---
 
+Sources: E. van den Berg, Z. K. Minev, A. Kandala, K. Temme, *Probabilistic error cancellation with sparse Pauli-Lindblad models on noisy quantum processors*, Nature Physics (2023), [arXiv:2201.09866](https://arxiv.org/abs/2201.09866); S. Endo et al., *Mitigating algorithmic errors in Hamiltonian simulation*, [arXiv:1808.03623](https://arxiv.org/abs/1808.03623).
+
 ## Coherent vs. stochastic errors
 
 Suppose each of \\(n\\) gates over-rotates by a small angle \\(\varepsilon\\) around the same axis.

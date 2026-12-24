@@ -11,8 +11,8 @@ posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   <div class="page-header">
     <h1>Essays</h1>
     <p>
-      Longer-form writing on physics concepts, ideas I find fascinating, and lessons I've learned
-      while studying.
+      Longer-form writing and talks on physics concepts, ideas I find fascinating, and lessons I've
+      learned while studying.
     </p>
   </div>
 
@@ -25,6 +25,7 @@ posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
         readTime={post.data.readTime}
         tags={post.data.tags}
         slug={post.id}
+        type={post.data.type}
       />
     ))}
   </div>

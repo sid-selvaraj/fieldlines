@@ -19,6 +19,7 @@ const essays = defineCollection({
     title: z.string(),
     date: z.date(),
     readTime: z.number(),
+    type: z.enum(['essay', 'talk']).default('essay'),
     tags: z.array(z.string()),
   }),
 });
@@ -43,12 +44,14 @@ const journal = defineCollection({
   }),
 });
 
-const experiences = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/experiences' }),
+const paperNotes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/paper-notes' }),
   schema: z.object({
     title: z.string(),
     date: z.date(),
-    readTime: z.number(),
+    status: z.enum(['Draft', 'In Progress', 'Published']),
+    category: z.string().optional(),
+    abstract: z.string(),
     tags: z.array(z.string()),
   }),
 });
@@ -63,4 +66,4 @@ const simulations = defineCollection({
   }),
 });
 
-export const collections = { research, essays, journal, experiences, simulations };
+export const collections = { research, essays, journal, paperNotes, simulations };

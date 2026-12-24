@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import ResearchCard from '../components/ResearchCard.astro';
 import PostCard from '../components/PostCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { featured } from '../data/projects';
 import { getCollection } from 'astro:content';
 
 const journal = await getCollection('journal');
@@ -9,6 +11,7 @@ journal.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const latestJournal = journal[0];
 
 const research = await getCollection('research');
+const paperNotes = await getCollection('paperNotes');
 const essays = await getCollection('essays');
 
 research.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -18,7 +21,7 @@ const latestResearch = research[0];
 const latestEssay = essays[0];
 
 type RecentEntry = {
-  type: 'research' | 'essay';
+  type: 'research' | 'paper note' | 'essay';
   title: string;
   date: Date;
   slug: string;
@@ -26,6 +29,7 @@ type RecentEntry = {
 
 const recentEntries: RecentEntry[] = [
   ...research.map(r => ({ type: 'research' as const, title: r.data.title, date: r.data.date, slug: r.id })),
+  ...paperNotes.map(n => ({ type: 'paper note' as const, title: n.data.title, date: n.data.date, slug: n.id })),
   ...essays.map(e => ({ type: 'essay' as const, title: e.data.title, date: e.data.date, slug: e.id })),
 ]
   .sort((a, b) => b.date.valueOf() - a.date.valueOf())
@@ -37,17 +41,25 @@ const recentEntries: RecentEntry[] = [
   <section class="hero">
     <canvas id="particle-canvas"></canvas>
     <div class="hero-inner">
-      <p class="eyebrow">Particle Physics · Edison, NJ</p>
-      <h1>Siddharth Selvaraj</h1>
-      <p class="sub-text">
-        I'm a high school student fascinated by particle physics and the mathematics that underpins
-        the universe. This is where I document my research, ideas, and simulations.
-      </p>
-      <div class="hero-tags">
-        <span class="hero-tag">10th Grade</span>
-        <span class="hero-tag">Theoretical Particle Physics</span>
-        <span class="hero-tag">Quantum Information Theory</span>
+      <div class="hero-intro">
+        <p class="eyebrow">Particle Physics · Edison, NJ</p>
+        <h1>Siddharth Selvaraj</h1>
+        <p class="sub-text">
+          I'm a high school student fascinated by particle physics and the mathematics that underpins
+          the universe. This is where I document my research, ideas, and simulations.
+        </p>
+        <div class="hero-tags">
+          <span class="hero-tag">10th Grade</span>
+          <span class="hero-tag">Theoretical Particle Physics</span>
+          <span class="hero-tag">Quantum Information Theory</span>
+        </div>
       </div>
+      <aside class="hero-projects" aria-label="Featured projects">
+        <h2 class="section-label">Featured projects</h2>
+        <ProjectCard project={featured.main} size="large" />
+        <ProjectCard project={featured.secondary} size="compact" />
+        <a href="/projects" class="see-all">All projects →</a>
+      </aside>
     </div>
   </section>
 
@@ -91,13 +103,14 @@ const recentEntries: RecentEntry[] = [
           <span class="entry-num">{String(i + 1).padStart(2, '0')}</span>
           <a
             class="entry-title"
-            href={`/${entry.type === 'research' ? 'research' : 'essays'}/${entry.slug}`}
+            href={`/${entry.type === 'research' ? 'research' : entry.type === 'paper note' ? 'paper-notes' : 'essays'}/${entry.slug}`}
           >
             {entry.title}
           </a>
           <span class="entry-type-tag">{entry.type}</span>
           <span class="entry-date">
-            {entry.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}
+            {entry.date.toLocaleDateString('en-US', {
+    timeZone: 'UTC', year: 'numeric', month: 'short' })}
           </span>
         </li>
       ))}
@@ -120,7 +133,8 @@ const recentEntries: RecentEntry[] = [
           <span class="journal-card-label">Field Journal</span>
           <p class="journal-card-title">{latestJournal.data.title}</p>
           <p class="journal-card-meta">
-            {latestJournal.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+            {latestJournal.data.date.toLocaleDateString('en-US', {
+    timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' })}
           </p>
           {latestJournal.data.award && (
             <span class="journal-card-badge">{latestJournal.data.award}</span>
@@ -129,21 +143,6 @@ const recentEntries: RecentEntry[] = [
       </a>
     </section>
   )}
-
-  <!-- Projects -->
-  <section class="projects">
-    <h2 class="section-label">Projects</h2>
-    <ul class="projects-list">
-      <li>
-        <a href="/track-record/">Track Record</a>
-        <span>A short browser game about how physicists identify particles they can never see.</span>
-      </li>
-      <li>
-        <a href="https://github.com/sid-selvaraj/physpy" rel="noopener">PhysPy</a>
-        <span>My physics code on GitHub.</span>
-      </li>
-    </ul>
-  </section>
 
   <!-- Feynman quote -->
   <blockquote class="quote">
@@ -168,7 +167,8 @@ const recentEntries: RecentEntry[] = [
     }
 
     function initParticles() {
-      particles = Array.from({ length: 22 }, () => {
+      const count = Math.max(22, Math.min(110, Math.round((canvas!.width * canvas!.height) / 16000)));
+      particles = Array.from({ length: count }, () => {
         const angle = Math.random() * Math.PI * 2;
         return {
           x: Math.random() * canvas!.width,
@@ -198,7 +198,7 @@ const recentEntries: RecentEntry[] = [
           const q = particles[j];
           const dx = p.x - q.x;
           const dy = p.y - q.y;
-          if (dx * dx + dy * dy < 110 * 110) {
+          if (dx * dx + dy * dy < 130 * 130) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
@@ -246,9 +246,62 @@ const recentEntries: RecentEntry[] = [
   .hero-inner {
     position: relative;
     z-index: 1;
-    max-width: 720px;
+    max-width: var(--page-max);
     margin: 0 auto;
-    padding: 56px 40px 48px;
+    padding: clamp(18px, 3.5vh, 48px) var(--page-pad);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(32px, 5vw, 96px);
+    align-items: center;
+  }
+
+  .hero-intro {
+    max-width: 640px;
+  }
+
+  .hero-projects {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 520px;
+    justify-self: end;
+    width: 100%;
+  }
+
+  .hero-projects .section-label {
+    margin-bottom: 0;
+  }
+
+  .hero-projects .section-label::after {
+    margin-bottom: 0;
+  }
+
+  .hero-projects :global(.large .preview) {
+    aspect-ratio: auto;
+    height: clamp(120px, 24vh, 240px);
+  }
+
+  .hero-projects :global(.large .body) {
+    padding: 14px 20px 16px;
+    gap: 6px;
+  }
+
+  .hero-projects :global(.large p),
+  .hero-projects :global(.compact p) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .hero-projects :global(.compact .preview) {
+    min-height: 112px;
+  }
+
+  .hero-projects .see-all {
+    margin-top: 0;
+    font-size: 13px;
   }
 
   .eyebrow {
@@ -264,20 +317,20 @@ const recentEntries: RecentEntry[] = [
 
   .hero-inner h1 {
     font-family: Georgia, 'Times New Roman', serif;
-    font-size: 38px;
+    font-size: clamp(38px, 4vw, 56px);
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.15;
     letter-spacing: -0.02em;
     color: var(--text-primary);
-    max-width: 480px;
+    max-width: 640px;
     margin-bottom: 16px;
   }
 
   .sub-text {
-    font-size: 14px;
+    font-size: clamp(15px, 1.2vw, 17px);
     color: var(--text-secondary);
     line-height: 1.8;
-    max-width: 420px;
+    max-width: 520px;
     margin-bottom: 28px;
   }
 
@@ -301,7 +354,7 @@ const recentEntries: RecentEntry[] = [
   .featured {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    gap: clamp(2rem, 5vw, 6rem);
     padding: 40px 0 8px;
   }
 
@@ -331,7 +384,7 @@ const recentEntries: RecentEntry[] = [
     align-items: center;
     gap: 16px;
     padding: 13px 0;
-    border-bottom: 1px solid #f0f0ec;
+    border-bottom: 1px solid var(--border-color);
   }
 
   .entries-list li:hover .entry-title {
@@ -443,39 +496,6 @@ const recentEntries: RecentEntry[] = [
     border-radius: 10px;
   }
 
-  /* Projects */
-  .projects {
-    padding: 32px 0 8px;
-  }
-
-  .projects-list {
-    list-style: none;
-  }
-
-  .projects-list li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 16px;
-    padding: 13px 0;
-    border-bottom: 1px solid #f0f0ec;
-  }
-
-  .projects-list a {
-    font-size: 13px;
-    color: var(--color-accent);
-    text-decoration: none;
-  }
-
-  .projects-list a:hover {
-    text-decoration: underline;
-  }
-
-  .projects-list span {
-    font-size: 12px;
-    color: var(--text-secondary);
-  }
-
   /* Quote */
   .quote {
     border-left: 3px solid var(--color-accent);
@@ -500,18 +520,30 @@ const recentEntries: RecentEntry[] = [
     color: var(--text-tertiary);
   }
 
+  @media (max-width: 960px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .hero-projects {
+      justify-self: stretch;
+      max-width: none;
+    }
+  }
+
   @media (max-width: 680px) {
     .hero-inner {
-      padding: 40px 24px 36px;
+      padding: 32px 20px 36px;
     }
 
     .hero-inner h1 {
-      font-size: 28px;
+      font-size: 30px;
     }
 
     .featured {
       grid-template-columns: 1fr;
-      gap: 0;
+      gap: 32px;
     }
 
     .entry-type-tag,

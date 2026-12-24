@@ -11,8 +11,13 @@
   --border-color: #e8e8e4;
   --border-card: #eeeee8;
   --text-primary: #1a1a1a;
-  --text-secondary: #666666;
-  --text-tertiary: #aaaaaa;
+  --text-secondary: #4a4a4a;
+  --text-tertiary: #6b6b6b;
+
+  /* Layout */
+  --page-max: 1560px;
+  --page-pad: clamp(20px, 5vw, 96px);
+  --read-max: 760px;
 
   /* Backward-compat aliases used in existing component <style> blocks */
   --color-text-primary: var(--text-primary);
@@ -38,13 +43,13 @@
     --border-color: #2a2a2a;
     --border-card: #222222;
     --text-primary: #f0f0f0;
-    --text-secondary: #999999;
-    --text-tertiary: #555555;
+    --text-secondary: #c4c4c4;
+    --text-tertiary: #9c9c9c;
   }
 
   .badge-draft {
     background: #2a2a28;
-    color: #888;
+    color: #bdbdb6;
   }
 
   .badge-in-progress {
@@ -85,10 +90,35 @@ body {
 
 main {
   flex: 1;
-  max-width: 720px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--page-pad);
   width: 100%;
+}
+
+/* Post pages keep a comfortable reading width, centered in the wide page */
+main > article {
+  max-width: var(--read-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Index-page card lists spread across the width */
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+  padding-bottom: 48px;
+}
+
+.list > article {
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
 }
 
 h1, h2, h3, h4 {
@@ -186,7 +216,7 @@ pre code {
   font-size: 11px;
   font-family: var(--font-mono);
   letter-spacing: 0.03em;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   border: 1px solid var(--border-color);
   border-radius: 3px;
   padding: 0.1em 0.4em;

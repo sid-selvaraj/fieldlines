@@ -7,7 +7,7 @@ abstract: "Notes on arXiv:2304.01175 examining the connection between quantum 'm
 tags: [quantum information, magic, stabilizer states, entanglement spectrum]
 ---
 
-Source: https://arxiv.org/pdf/2304.01175
+Source: *Quantifying non-stabilizerness through entanglement spectrum flatness*, [arXiv:2304.01175](https://arxiv.org/abs/2304.01175).
 
 ## Background & Context
 

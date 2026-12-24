@@ -7,6 +7,8 @@ abstract: "Notes from a lecture series on how a full quantum computer fits toget
 tags: [quantum computing, qubits, surface code, quantum hardware, quantum internet]
 ---
 
+Source: TU Delft, [The Building Blocks of a Quantum Computer](https://ocw.tudelft.nl/course-lectures/1-2-1-introducing-the-building-blocks-of-a-quantum-computer/) (OpenCourseWare lecture series).
+
 The series frames a quantum computer as a **quantum accelerator**: one part of a larger system that also includes CPUs, GPUs and FPGAs. Building one at scale means connecting every layer, from algorithms and programming languages (like OpenQL) down to the physical qubits.
 
 ## Qubit hardware
@@ -17,7 +19,7 @@ The **Coulomb blockade** makes this controllable. Once one extra electron sits i
 
 **NV centers.** A nitrogen-vacancy center is a defect in diamond: a nitrogen atom next to a missing carbon atom. It traps an electron whose spin can be controlled and read out with light, which makes NV centers good at talking to photons and useful for quantum networks.
 
-**Transmons.** These are superconducting circuits on a chip, artificial atoms made of wires and capacitors. The key part is the Josephson junction, a thin insulating barrier between two superconductors. It makes the energy levels unevenly spaced, so the lowest two can be used as \\(|0\rangle\\) and \\(|1\rangle\\) without exciting higher levels by accident. (More in my notes on the [engineer's guide to superconducting qubits](/research/superconducting-qubits-guide).)
+**Transmons.** These are superconducting circuits on a chip, artificial atoms made of wires and capacitors. The key part is the Josephson junction, a thin insulating barrier between two superconductors. It makes the energy levels unevenly spaced, so the lowest two can be used as \\(|0\rangle\\) and \\(|1\rangle\\) without exciting higher levels by accident. (More in my notes on the [engineer's guide to superconducting qubits](/paper-notes/superconducting-qubits-guide).)
 
 **Circuit QED.** Superconducting qubits are controlled and read out by coupling them to microwave resonators, much as atoms are controlled with light in cavity QED. The resonator's frequency shifts slightly depending on the qubit's state, and that shift is how the qubit is read.
 

@@ -7,7 +7,7 @@ abstract: "Notes on 3Blue1Brown's Essence of Linear Algebra series, which treats
 tags: [linear algebra, matrices, eigenvectors, 3Blue1Brown]
 ---
 
-Source: 3Blue1Brown, *Essence of Linear Algebra*. I wrote a longer essay about how these ideas show up in quantum mechanics: [Linear Algebra Is the Language of Quantum Mechanics](/essays/linear-algebra-quantum-mechanics).
+Source: 3Blue1Brown, [*Essence of Linear Algebra*](https://www.3blue1brown.com/topics/linear-algebra). I wrote a longer essay about how these ideas show up in quantum mechanics: [Linear Algebra Is the Language of Quantum Mechanics](/essays/linear-algebra-quantum-mechanics).
 
 ## Vectors, span and basis
 

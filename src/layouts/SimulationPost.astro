@@ -10,6 +10,7 @@ interface Props {
 const { title, date, tags } = Astro.props;
 
 const formattedDate = date.toLocaleDateString('en-US', {
+    timeZone: 'UTC',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -32,7 +33,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
       <slot />
     </div>
     <hr />
-    <a href="/simulations" class="back-link">← Back to Simulations</a>
+    <a href="/projects" class="back-link">← Back to Projects</a>
   </article>
 </Base>
 

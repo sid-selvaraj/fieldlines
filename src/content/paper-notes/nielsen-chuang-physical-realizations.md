@@ -7,7 +7,7 @@ abstract: "Notes on how closed quantum systems evolve (Chapter 2) and on the req
 tags: [Nielsen and Chuang, quantum computing, ion traps, quantum optics]
 ---
 
-Source: M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information*, Chapters 2 and 7.
+Source: M. A. Nielsen and I. L. Chuang, [*Quantum Computation and Quantum Information*](https://doi.org/10.1017/CBO9780511976667), Chapters 2 and 7.
 
 ## 2.2.2 Evolution
 

@@ -47,7 +47,7 @@ I also compared local scrambling with unconstrained evolution. The simulation re
 
 Clifford circuits make stabilizer states, which are entangled but classically simulable and have a flat entanglement spectrum. Adding T gates breaks this and gives the state non-stabilizerness, or "magic". Comparing Clifford and unitary scrambling led me to the question of whether magic shows up as a non-flat entanglement spectrum, and to two sets of paper notes:
 
-- [Probing non-stabilizerness through the entanglement spectrum](/research/quantum-magic-spacetime)
-- [Black hole thermodynamics for evolving spacetimes](/research/black-hole-thermodynamics)
+- [Probing non-stabilizerness through the entanglement spectrum](/paper-notes/quantum-magic-spacetime)
+- [Black hole thermodynamics for evolving spacetimes](/paper-notes/black-hole-thermodynamics)
 
 It also led to my next project. A ferromagnetic spin chain settles into its lowest-energy state, and the balance between the coupling strength and an external field decides how it behaves. That spin chain became the system in my [circuit depth project](/research/trotter-circuit-depth).

@@ -29,6 +29,7 @@ const {
 } = entry.data;
 
 const formattedDate = date.toLocaleDateString('en-US', {
+    timeZone: 'UTC',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -265,7 +266,7 @@ const extraImages = images && images.length > 1 ? images.slice(1) : [];
     padding: 14px 18px;
     margin: 1.4em 0;
     font-style: italic;
-    color: #888;
+    color: var(--text-tertiary);
     font-size: 14px;
     line-height: 1.7;
     position: relative;

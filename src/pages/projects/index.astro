@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../data/projects';
+---
+
+<Base title="Projects">
+  <div class="page-header">
+    <h1>Projects</h1>
+    <p>
+      Games, code and interactive simulations I've built to understand physics better. Open any one
+      to try it.
+    </p>
+  </div>
+
+  <div class="grid">
+    {projects.map(project => <ProjectCard project={project} />)}
+  </div>
+</Base>
+
+<style>
+  .page-header {
+    padding-top: 40px;
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    padding-bottom: 56px;
+  }
+</style>

@@ -49,9 +49,9 @@ I'm also reading a newer extrapolation method (arXiv:2609.11508) to see whether 
 
 These are the notes I wrote while building up to the project:
 
-- [Trotterization and the Trotter product formula](/research/trotter-product-formula)
-- [Coherent noise, twirling and the Pauli-Lindblad model](/research/noise-models-pauli-lindblad), which is where the optimal-depth formula comes from
-- [Error mitigation on IBM hardware](/research/ibm-error-mitigation)
-- [Scalable error mitigation on a 26-qubit processor](/research/scalable-error-mitigation)
-- [Digital quantum simulation: state of the art](/research/digital-quantum-simulation)
-- [Preskill on the NISQ era](/research/nisq-preskill)
+- [Trotterization and the Trotter product formula](/paper-notes/trotter-product-formula)
+- [Coherent noise, twirling and the Pauli-Lindblad model](/paper-notes/noise-models-pauli-lindblad), which is where the optimal-depth formula comes from
+- [Error mitigation on IBM hardware](/paper-notes/ibm-error-mitigation)
+- [Scalable error mitigation on a 26-qubit processor](/paper-notes/scalable-error-mitigation)
+- [Digital quantum simulation: state of the art](/paper-notes/digital-quantum-simulation)
+- [Preskill on the NISQ era](/paper-notes/nisq-preskill)

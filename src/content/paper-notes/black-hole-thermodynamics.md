@@ -7,6 +7,8 @@ abstract: "Notes synthesizing recent developments in dynamical black hole thermo
 tags: [black holes, thermodynamics, dynamical horizons, quantum information]
 ---
 
+Sources: E. Witten, *Introduction to Black Hole Thermodynamics*, [arXiv:2412.16795](https://arxiv.org/abs/2412.16795); S. F. Ross, *Black hole thermodynamics*, [arXiv:hep-th/0502195](https://arxiv.org/abs/hep-th/0502195).
+
 ## The Crisis with Event Horizons
 
 Traditional black hole thermodynamics has a fatal flaw: **event horizons are teleological**. Their location depends on the entire future history of spacetime. If matter falls into a black hole tomorrow, the event horizon begins expanding today. This makes it impossible for a local observer to determine the horizon's location in real time.

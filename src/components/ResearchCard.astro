@@ -6,11 +6,13 @@ interface Props {
   tags: string[];
   slug: string;
   category?: string;
+  section?: 'research' | 'paper-notes';
 }
 
-const { title, date, abstract, tags, slug, category = 'Research' } = Astro.props;
+const { title, date, abstract, tags, slug, category = 'Research', section = 'research' } = Astro.props;
 
 const formattedDate = date.toLocaleDateString('en-US', {
+    timeZone: 'UTC',
   year: 'numeric',
   month: 'short',
   day: 'numeric',
@@ -23,7 +25,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
     <time datetime={date.toISOString()}>{formattedDate}</time>
   </div>
   <h3>
-    <a href={`/research/${slug}`}>{title}</a>
+    <a href={`/${section}/${slug}`}>{title}</a>
   </h3>
   <p class="abstract">{abstract}</p>
   <div class="tags">

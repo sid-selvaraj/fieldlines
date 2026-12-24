@@ -13,14 +13,9 @@ const sections = [
     blurb: 'Original work: proposals, simulations and experiments.',
   },
   {
-    category: 'Paper notes',
-    label: 'Paper notes',
-    blurb: 'Summaries of papers I read for my projects.',
-  },
-  {
     category: 'Study notes',
     label: 'Study notes',
-    blurb: 'Notes from textbooks, courses and lecture series.',
+    blurb: 'My own technical write-ups and working notes.',
   },
 ] as const;
 ---
@@ -29,8 +24,8 @@ const sections = [
   <div class="page-header">
     <h1>Research</h1>
     <p>
-      My projects, plus the papers and courses behind them. Projects come first, then the
-      reading notes that support them.
+      My own projects and write-ups. Notes on other people's papers and courses are under
+      <a href="/paper-notes">Paper notes</a>.
     </p>
   </div>
 
@@ -74,6 +69,16 @@ const sections = [
     color: var(--text-secondary);
     max-width: 520px;
     line-height: 1.6;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+
+  .list :global(article) {
+    margin-bottom: 0;
   }
 
   .group {

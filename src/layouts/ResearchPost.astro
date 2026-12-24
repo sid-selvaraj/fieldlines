@@ -6,11 +6,14 @@ interface Props {
   date: Date;
   abstract: string;
   tags: string[];
+  section?: 'research' | 'paper-notes';
 }
 
-const { title, date, abstract, tags } = Astro.props;
+const { title, date, abstract, tags, section = 'research' } = Astro.props;
+const backLabel = section === 'paper-notes' ? 'Paper notes' : 'Research';
 
 const formattedDate = date.toLocaleDateString('en-US', {
+    timeZone: 'UTC',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -34,7 +37,7 @@ const formattedDate = date.toLocaleDateString('en-US', {
       <slot />
     </div>
     <hr />
-    <a href="/research" class="back-link">← Back to Research</a>
+    <a href={`/${section}`} class="back-link">← Back to {backLabel}</a>
   </article>
 </Base>
 

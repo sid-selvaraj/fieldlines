@@ -1,9 +1,9 @@
 ---
 const navLinks = [
   { href: '/research', label: 'Research' },
+  { href: '/paper-notes', label: 'Paper notes' },
   { href: '/essays', label: 'Essays' },
-  { href: '/experiences', label: 'Experiences' },
-  { href: '/simulations', label: 'Simulations' },
+  { href: '/projects', label: 'Projects' },
   { href: '/field-journal', label: 'Field Journal' },
   { href: '/about', label: 'About' },
 ];
@@ -41,17 +41,18 @@ const currentPath = Astro.url.pathname;
   }
 
   nav {
-    max-width: 720px;
+    max-width: var(--page-max);
     margin: 0 auto;
-    padding: 24px 60px;
+    padding: 22px var(--page-pad);
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 3rem;
   }
 
   .logo {
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
     color: var(--color-accent);
     text-decoration: none;
@@ -73,13 +74,13 @@ const currentPath = Astro.url.pathname;
   ul {
     list-style: none;
     display: flex;
-    gap: 2.5rem;
+    gap: clamp(1.25rem, 2.5vw, 2.75rem);
     flex-shrink: 0;
   }
 
   ul a {
-    font-size: 12px;
-    color: var(--text-tertiary);
+    font-size: 13px;
+    color: var(--text-secondary);
     text-decoration: none;
     letter-spacing: 0.02em;
   }
@@ -90,17 +91,27 @@ const currentPath = Astro.url.pathname;
     text-decoration: none;
   }
 
-  @media (max-width: 580px) {
-    nav {
-      padding: 16px 20px;
+  @media (max-width: 900px) {
+    header {
+      position: static;
     }
 
-    .logo {
-      font-size: 12px;
+    nav {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px var(--page-pad);
     }
 
     ul {
-      gap: 1.25rem;
+      flex-wrap: wrap;
+      gap: 8px 1.25rem;
+    }
+  }
+
+  @media (max-width: 580px) {
+    .logo {
+      font-size: 13px;
     }
   }
 </style>

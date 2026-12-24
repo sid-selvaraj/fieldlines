@@ -7,7 +7,7 @@ abstract: "Notes on the first two chapters of 3Blue1Brown's neural network serie
 tags: [neural networks, machine learning, gradient descent, linear algebra]
 ---
 
-Source: 3Blue1Brown, *Neural Networks*, chapters 1 and 2. These notes led into my [LSTM stock price model](/research/pytorch-time-series-forecasting).
+Source: 3Blue1Brown, [*Neural Networks*](https://www.3blue1brown.com/topics/neural-networks), chapters 1 and 2. These notes led into my [LSTM stock price model](/research/pytorch-time-series-forecasting).
 
 ## Chapter 1: What is a neural network?
 

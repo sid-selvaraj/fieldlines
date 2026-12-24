@@ -7,6 +7,8 @@ abstract: "Notes from IBM's documentation on the error mitigation built into the
 tags: [error mitigation, IBM Quantum, Qiskit, ZNE, PEC]
 ---
 
+Sources: IBM Quantum documentation, [Overview of noise management techniques](https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-overview) and [Error mitigation and suppression techniques](https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques).
+
 IBM lets you turn on error mitigation through the **Estimator** primitive, which returns expectation values of observables. These are my notes on each technique it supports, from IBM's documentation.
 
 ## TREX (twirled readout error extinction)
@@ -43,7 +45,7 @@ IBM lets you turn on error mitigation through the **Estimator** primitive, which
 
 ## Dynamical decoupling
 
-Unwanted interactions cause coherent errors on qubits sitting idle. Dynamical decoupling fills idle time with pulse sequences that multiply to the identity but approximately cancel those errors. Which sequence works best is still an open research question. It is one of the techniques behind the [26-qubit Ising experiment](/research/scalable-error-mitigation).
+Unwanted interactions cause coherent errors on qubits sitting idle. Dynamical decoupling fills idle time with pulse sequences that multiply to the identity but approximately cancel those errors. Which sequence works best is still an open research question. It is one of the techniques behind the [26-qubit Ising experiment](/paper-notes/scalable-error-mitigation).
 
 ## Resilience levels
 
