@@ -35,6 +35,17 @@ export const projects: Project[] = [
     external: true,
   },
   {
+    id: 'collider',
+    title: 'Collider Operator',
+    kind: 'Game',
+    description:
+      'A 3D collider simulation. Ramp the proton beams, keep the magnets locked on, and fire the trigger at the resonance to see what the detector records.',
+    href: '/simulations/collider',
+    cta: 'Run the experiment',
+    image: '/projects/collider.svg',
+    imageAlt: 'Particle tracks spiralling out from a collision inside concentric detector layers.',
+  },
+  {
     id: 'particle-explorer',
     title: 'Particle Physics Explorer',
     kind: 'Simulation',
